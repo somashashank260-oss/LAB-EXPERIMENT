@@ -1,0 +1,32 @@
+
+async function loadRestaurants() {
+    try {
+        const response = await fetch("restaurants.json");
+        if (!response.ok) {
+            throw new Error("Failed to fetch data");
+        }
+        const data = await response.json();
+        const container = document.getElementById("restaurantList");
+        container.innerHTML = "";
+
+        data.forEach(restaurant => {
+            const div = document.createElement("div");
+
+            div.innerHTML = `
+                <h3>${restaurant.name}</h3>
+                <p>Category: ${restaurant.category}</p>
+                <p>Location: ${restaurant.location}</p>
+                <hr>
+            `;
+
+            container.appendChild(div);
+
+        });
+
+    }
+    catch (error) {
+
+        document.getElementById("restaurantList").innerHTML =
+            "Error loading restaurants: " + error.message;
+    }
+}
